@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SplitMate - A simple group expense splitter.">
+    <title>SplitMate | Group Expense Splitter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <header class="app-header">
+            <a href="#" class="brand">
+                <span class="brand-icon">S</span>
+                <span>SplitMate</span>
+            </a>
+            <span class="header-tag">SMART EXPENSE TRACKER</span>
+        </header>
+
+        <main>
+            <section class="hero">
+                <span class="eyebrow">SHARE SMARTER, STRESS LESS</span>
+                <h1>Expenses made <span>simple.</span></h1>
+                <p>Keep track of shared expenses and settle up without the awkward calculations.</p>
+            </section>
+
+            <section class="summary-grid">
+                <article class="summary-card">
+                    <span class="summary-label">TOTAL EXPENSES</span>
+                    <h2 id="total-expenses">₹0.00</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span class="summary-label">GROUP MEMBERS</span>
+                    <h2 id="total-members">0</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span class="summary-label">TOTAL TRANSACTIONS</span>
+                    <h2 id="total-transactions">0</h2>
+                </article>
+            </section>
+
+            <section class="main-grid">
+
+                <div class="left-column">
+
+                    <section class="panel members-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-label">YOUR GROUP</span>
+                                <h2>Group Members</h2>
+                            </div>
+                            <span class="count-badge" id="member-count">0 Members</span>
+                        </div>
+
+                        <form id="member-form" class="member-form">
+                            <input
+                                type="text"
+                                id="member-name"
+                                placeholder="Enter member name"
+                                maxlength="25"
+                                autocomplete="off"
+                                required
+                            >
+                            <button type="submit" class="primary-btn">+ Add Member</button>
+                        </form>
+
+                        <div id="members-list" class="members-list">
+                            <div class="empty-state">
+                                <span>👥</span>
+                                <p>No members added yet.</p>
+                                <small>Add your first group member to get started.</small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel expense-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-label">TRACK SPENDING</span>
+                                <h2>Add an Expense</h2>
+                            </div>
+                            <span class="heading-icon">↗</span>
+                        </div>
+
+                        <form id="expense-form">
+                            <div class="form-group">
+                                <label for="expense-description">Expense Description</label>
+                                <input
+                                    type="text"
+                                    id="expense-description"
+                                    placeholder="e.g. Dinner, Travel, Shopping"
+                                    maxlength="50"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expense-amount">Amount (₹)</label>
+                                    <input
+                                        type="number"
+                                        id="expense-amount"
+                                        placeholder="0.00"
+                                        min="0.01"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="paid-by">Paid By</label>
+                                    <select id="paid-by" required>
+                                        <option value="">Select member</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <p class="split-note">✓ Expense will be split equally among all group members.</p>
+
+                            <button type="submit" class="submit-btn">
+                                Add Expense <span>→</span>
+                            </button>
+                        </form>
+                    </section>
+
+                </div>
+
+                <div class="right-column">
+
+                    <section class="panel balance-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-label">FINANCIAL OVERVIEW</span>
+                                <h2>Member Balances</h2>
+                            </div>
+                            <span class="heading-icon">◎</span>
+                        </div>
+
+                        <div id="balances-list" class="balances-list">
+                            <div class="empty-state">
+                                <span>💰</span>
+                                <p>No balances yet.</p>
+                                <small>Add members and expenses to see balances.</small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel settlement-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-label">SETTLE UP</span>
+                                <h2>Suggested Settlements</h2>
+                            </div>
+                            <span class="heading-icon">⇄</span>
+                        </div>
+
+                        <div id="settlements-list" class="settlements-list">
+                            <div class="empty-state">
+                                <span>🤝</span>
+                                <p>All settled up!</p>
+                                <small>Settlement suggestions will appear here.</small>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+            </section>
+
+            <section class="panel history-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-label">RECENT ACTIVITY</span>
+                        <h2>Expense History</h2>
+                    </div>
+                    <button type="button" id="clear-expenses-btn" class="clear-btn">
+                        Clear History
+                    </button>
+                </div>
+
+                <div id="expense-list" class="expense-list">
+                    <div class="empty-state">
+                        <span>🧾</span>
+                        <p>No expenses recorded.</p>
+                        <small>Your added expenses will appear here.</small>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="app-footer">
+            <p>Made with care by SplitMate · Share expenses, not stress.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
